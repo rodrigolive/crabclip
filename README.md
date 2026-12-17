@@ -133,8 +133,12 @@ one, else ad-hoc (`SIGN_ID=- make install` forces ad-hoc). With an ad-hoc
 signature macOS may ask again for permissions (Accessibility) after a rebuild; a
 stable identity keeps them. To make the local one: Keychain Access › Certificate
 Assistant › Create a Certificate…, name "crabclip Local Signing", type "Code
-Signing". The first build signed with it asks to use its key: choose Always
-Allow, or `make build` waits for that answer.
+Signing". Then trust it for code signing (double-click it › Trust › Code
+Signing: Always Trust, or `security add-trusted-cert -r trustRoot -p codeSign -k
+~/Library/Keychains/login.keychain-db <exported .pem>`): untrusted, the app runs
+but macOS can't start its login agent ("Unable to get updated LWCR" in the
+system log), so it doesn't open at login. The first build signed with it asks
+to use its key: choose Always Allow, or `make build` waits for that answer.
 
 Permissions: **Accessibility** is only needed for "⏎ pastes" (it sends ⌘V to
 the app in front); without it crabclip copies and you paste. Importing from
